@@ -1,0 +1,7 @@
+opencv-python>=4.8
+mediapipe>=0.10
+numpy>=1.26
+Pillow>=10
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
