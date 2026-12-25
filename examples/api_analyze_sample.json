@@ -1,0 +1,247 @@
+{
+ "engine": "mediapipe_face_landmarker_478",
+ "face_bbox_xyxy": [
+  356,
+  199,
+  684,
+  588
+ ],
+ "zones": {
+  "forehead": {
+   "label": "Forehead",
+   "brightness_pct": 83.15,
+   "redness_a_star": 8.42,
+   "texture_laplacian_mean": 12.15,
+   "shine_proxy_pct": 12.85,
+   "uniformity_l_std": 26.45,
+   "spot_candidates": 1,
+   "spots": [
+    {
+     "x": 551.0,
+     "y": 271.5,
+     "area_px": 18
+    }
+   ],
+   "acne_spots_detected": null
+  },
+  "t_zone": {
+   "label": "T-Zone / Nose",
+   "brightness_pct": 77.45,
+   "redness_a_star": 11.68,
+   "texture_laplacian_mean": 12.71,
+   "shine_proxy_pct": 4.19,
+   "uniformity_l_std": 26.46,
+   "spot_candidates": 0,
+   "spots": [],
+   "acne_spots_detected": null
+  },
+  "cheek_left": {
+   "label": "Cheek (image left)",
+   "brightness_pct": 77.08,
+   "redness_a_star": 11.94,
+   "texture_laplacian_mean": 8.97,
+   "shine_proxy_pct": 2.46,
+   "uniformity_l_std": 21.88,
+   "spot_candidates": 1,
+   "spots": [
+    {
+     "x": 469.8,
+     "y": 436.1,
+     "area_px": 25
+    }
+   ],
+   "acne_spots_detected": null
+  },
+  "cheek_right": {
+   "label": "Cheek (image right)",
+   "brightness_pct": 84.88,
+   "redness_a_star": 9.31,
+   "texture_laplacian_mean": 7.59,
+   "shine_proxy_pct": 37.8,
+   "uniformity_l_std": 15.65,
+   "spot_candidates": 0,
+   "spots": [],
+   "acne_spots_detected": null
+  },
+  "chin": {
+   "label": "Chin / Jaw",
+   "brightness_pct": 81.88,
+   "redness_a_star": 10.04,
+   "texture_laplacian_mean": 8.2,
+   "shine_proxy_pct": 21.7,
+   "uniformity_l_std": 20.15,
+   "spot_candidates": 0,
+   "spots": [],
+   "acne_spots_detected": null
+  }
+ },
+ "overall": {
+  "brightness_pct": 80.89,
+  "redness_a_star": 10.28,
+  "texture_laplacian_mean": 9.92,
+  "shine_proxy_pct": 15.8,
+  "spot_candidates_total": 2,
+  "cheek_symmetry_brightness_diff": 7.8,
+  "tzone_vs_cheek_shine_diff": -15.94,
+  "evenness_proxy_score": 65.66,
+  "acne_spots_detected": null
+ },
+ "concerns": {
+  "wrinkles_lines": {
+   "label": "Wrinkle / line density (proxy)",
+   "value": 0.68,
+   "unit": "% of forehead+crow's-feet pixels",
+   "forehead_line_pct": 1.04,
+   "crows_feet_line_pct": 0.0,
+   "score_0_100": 95.94,
+   "method": "horizontal blackhat >18 in forehead zone (65%) + 7px blackhat >18 beside outer eye corners (35%), canonical 600px face width",
+   "note": "Expression, hair strands and shadow also register as lines."
+  },
+  "dark_circles": {
+   "label": "Dark circles (under-eye darkness vs cheek)",
+   "value": 2.16,
+   "unit": "L* points darker than cheek (positive = darker)",
+   "score_0_100": 84.9,
+   "method": "60th-percentile cheek LAB L* minus median under-eye L*, averaged over both eyes",
+   "note": "Side lighting and eye shadow move this a lot."
+  },
+  "pores": {
+   "label": "Pore candidates (tiny dark dots)",
+   "value": 0.56,
+   "unit": "candidates per 10k cheek+T-zone pixels",
+   "candidates": 6,
+   "score_0_100": 99.33,
+   "method": "5px blackhat >16, components 1-10px, cheeks+T-zone, canonical 600px face width",
+   "note": "Stubble, freckles and sensor noise also count."
+  },
+  "oiliness_shine": {
+   "label": "Oiliness / shine (specular highlight proxy)",
+   "value": 15.8,
+   "unit": "% near-white low-saturation skin pixels",
+   "t_zone_shine_pct": 4.19,
+   "score_0_100": 68.4,
+   "method": "HSV V>238 and S<50 share of skin-zone pixels (same proxy as shine_proxy_pct)",
+   "note": "Flash and window light look like shine."
+  },
+  "pigmentation_spots": {
+   "label": "Pigmentation spot candidates",
+   "value": 6,
+   "unit": "dark spot candidates on skin zones",
+   "area_pct_of_skin": 0.244,
+   "spots_canonical_px": [
+    {
+     "x": 1011.8,
+     "y": 498.7,
+     "area_px": 208
+    },
+    {
+     "x": 997.8,
+     "y": 509.8,
+     "area_px": 32
+    },
+    {
+     "x": 758.0,
+     "y": 621.0,
+     "area_px": 15
+    },
+    {
+     "x": 764.4,
+     "y": 621.4,
+     "area_px": 15
+    },
+    {
+     "x": 1084.8,
+     "y": 626.7,
+     "area_px": 85
+    },
+    {
+     "x": 1069.7,
+     "y": 627.7,
+     "area_px": 35
+    }
+   ],
+   "score_0_100": 71.11,
+   "method": "27px blackhat >30, components 8-430px at canonical 600px face width, no redness gate",
+   "note": "Moles, freckles and shadow also count; not a diagnosis."
+  },
+  "skin_tone_evenness": {
+   "label": "Skin-tone evenness (proxy score)",
+   "value": 65.53,
+   "unit": "score 0-100 (higher = more even)",
+   "chroma_std": 4.89,
+   "zone_brightness_std": 3.11,
+   "score_0_100": 65.53,
+   "method": "100 - 1.1*mean within-zone L* std - 0.9*zone brightness std - 1.5*LAB a*/b* chroma std",
+   "note": "Uneven lighting lowers this even on even skin."
+  }
+ },
+ "acne_spots": {
+  "available": false,
+  "model": "yolov8n_acne04_fold0_onnx",
+  "label": "acne-like spot (cosmetic demo model, not a medical diagnosis)",
+  "count": null,
+  "detections": [],
+  "note": "acne model file not found (assets/acne_yolov8n.onnx)"
+ },
+ "readings": {
+  "forehead.brightness_pct": 83.15,
+  "forehead.redness_a_star": 8.42,
+  "forehead.texture_laplacian_mean": 12.15,
+  "forehead.shine_proxy_pct": 12.85,
+  "forehead.uniformity_l_std": 26.45,
+  "forehead.spot_candidates": 1,
+  "t_zone.brightness_pct": 77.45,
+  "t_zone.redness_a_star": 11.68,
+  "t_zone.texture_laplacian_mean": 12.71,
+  "t_zone.shine_proxy_pct": 4.19,
+  "t_zone.uniformity_l_std": 26.46,
+  "t_zone.spot_candidates": 0,
+  "cheek_left.brightness_pct": 77.08,
+  "cheek_left.redness_a_star": 11.94,
+  "cheek_left.texture_laplacian_mean": 8.97,
+  "cheek_left.shine_proxy_pct": 2.46,
+  "cheek_left.uniformity_l_std": 21.88,
+  "cheek_left.spot_candidates": 1,
+  "cheek_right.brightness_pct": 84.88,
+  "cheek_right.redness_a_star": 9.31,
+  "cheek_right.texture_laplacian_mean": 7.59,
+  "cheek_right.shine_proxy_pct": 37.8,
+  "cheek_right.uniformity_l_std": 15.65,
+  "cheek_right.spot_candidates": 0,
+  "chin.brightness_pct": 81.88,
+  "chin.redness_a_star": 10.04,
+  "chin.texture_laplacian_mean": 8.2,
+  "chin.shine_proxy_pct": 21.7,
+  "chin.uniformity_l_std": 20.15,
+  "chin.spot_candidates": 0,
+  "overall.brightness_pct": 80.89,
+  "overall.redness_a_star": 10.28,
+  "overall.texture_laplacian_mean": 9.92,
+  "overall.shine_proxy_pct": 15.8,
+  "overall.spot_candidates_total": 2,
+  "overall.cheek_symmetry_brightness_diff": 7.8,
+  "overall.tzone_vs_cheek_shine_diff": -15.94,
+  "overall.evenness_proxy_score": 65.66,
+  "concerns.wrinkles_lines.value": 0.68,
+  "concerns.wrinkles_lines.forehead_line_pct": 1.04,
+  "concerns.wrinkles_lines.crows_feet_line_pct": 0.0,
+  "concerns.wrinkles_lines.score_0_100": 95.94,
+  "concerns.dark_circles.value": 2.16,
+  "concerns.dark_circles.score_0_100": 84.9,
+  "concerns.pores.value": 0.56,
+  "concerns.pores.candidates": 6,
+  "concerns.pores.score_0_100": 99.33,
+  "concerns.oiliness_shine.value": 15.8,
+  "concerns.oiliness_shine.t_zone_shine_pct": 4.19,
+  "concerns.oiliness_shine.score_0_100": 68.4,
+  "concerns.pigmentation_spots.value": 6,
+  "concerns.pigmentation_spots.area_pct_of_skin": 0.244,
+  "concerns.pigmentation_spots.score_0_100": 71.11,
+  "concerns.skin_tone_evenness.value": 65.53,
+  "concerns.skin_tone_evenness.chroma_std": 4.89,
+  "concerns.skin_tone_evenness.zone_brightness_std": 3.11,
+  "concerns.skin_tone_evenness.score_0_100": 65.53
+ },
+ "readings_count": 57,
+ "disclaimer": "Cosmetic guidance only - transparent image metrics (colour/texture/shine proxy/spot candidates) plus acne-like spot detections from a demo model trained on ACNE04. Not a medical diagnosis."
+}
